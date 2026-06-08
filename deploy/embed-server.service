@@ -1,0 +1,18 @@
+[Unit]
+Description=embed-server (OpenAI-compatible fastembed)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=apiad
+WorkingDirectory=/home/apiad/embed-server
+Environment=PATH=/home/apiad/.local/bin:/usr/local/bin:/usr/bin:/bin
+Environment=EMBED_HOST=127.0.0.1
+Environment=EMBED_PORT=8001
+ExecStart=/home/apiad/.local/bin/uv run embed-server
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
